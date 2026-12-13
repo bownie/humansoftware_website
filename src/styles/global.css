@@ -308,6 +308,16 @@
       0 24px 50px -18px rgb(20 40 50 / 45%),
       0 4px 12px rgb(20 40 50 / 15%);
   }
+  /* The new cover is dark navy, so on the dark theme it needs a light
+     margin to separate it from the page. It reads as a print on paper. */
+  html[data-theme="dark"] .humansoftware-cover,
+  html[data-theme="dark"] .humansoftware-buy-cover img,
+  html[data-theme="dark"] .book-overview-cover {
+    box-shadow:
+      0 0 0 6px #f1ece2,
+      0 0 0 7px rgb(0 0 0 / 25%),
+      0 26px 50px -18px rgb(0 0 0 / 85%);
+  }
   .humansoftware-story-section {
     padding: clamp(2rem, 5vw, 3.5rem) 0;
   }
@@ -440,7 +450,6 @@
   }
   .humansoftware-buy-map img {
     aspect-ratio: 3 / 2;
-    filter: sepia(0.55) saturate(0.9) hue-rotate(345deg);
     object-fit: cover;
   }
   .humansoftware-buy-map figcaption {

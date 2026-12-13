@@ -303,13 +303,17 @@
     display: block;
     justify-self: center;
     width: min(100%, 290px);
-    border-radius: 0.875rem;
+    /* A book has square corners, so no radius here or on the mat. */
+    border-radius: 0;
     box-shadow:
       0 24px 50px -18px rgb(20 40 50 / 45%),
       0 4px 12px rgb(20 40 50 / 15%);
   }
   /* The new cover is dark navy, so on the dark theme it needs a light
      margin to separate it from the page. It reads as a print on paper. */
+  .humansoftware-about .book-overview-cover {
+    border-radius: 0;
+  }
   html[data-theme="dark"] .humansoftware-cover,
   html[data-theme="dark"] .humansoftware-buy-cover img,
   html[data-theme="dark"] .book-overview-cover {
@@ -441,6 +445,7 @@
   }
   .humansoftware-buy-cover img {
     max-height: 341px;
+    border-radius: 0;
     object-fit: contain;
   }
   .humansoftware-buy-map {

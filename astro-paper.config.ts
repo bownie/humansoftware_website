@@ -3,8 +3,8 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export default defineAstroPaperConfig({
   site: {
     url: "https://humansoftwarebook.com/",
-    title: "Human Software — a novel by Richard W. Bown",
-    shortTitle: "Human Software",
+    title: "Human Software — a datacenter and AI novel by Richard W. Bown",
+    shortTitle: "Meet Beth and Chrissie in Human Software",
     description:
       "An AI overhaul, a data leak and a murder investigation: Beth Walters has kept Sandport’s failing logistics system alive through night shifts. Now she must decide what progress is worth.",
     author: "Richard Bown",
@@ -16,7 +16,7 @@ export default defineAstroPaperConfig({
     googleTagId: "GT-NMKJ67ZK",
   },
   features: {
-    lightAndDarkMode: true,
+    lightAndDarkMode: false,
     showBackButton: true,
   },
   socials: [

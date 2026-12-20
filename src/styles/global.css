@@ -2,8 +2,6 @@
 @import "./theme.css";
 @import "./typography.css";
 
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
-
 @layer base {
   * {
     @apply border-border outline-accent/75;
@@ -40,7 +38,7 @@
   .humansoftware-header {
     padding-top: 0.25rem;
     padding-bottom: 2rem;
-    font-family: var(--font-dm-sans);
+    font-family: var(--font-body);
   }
   .humansoftware-header-inner {
     display: flex;
@@ -53,41 +51,6 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
-  }
-  .humansoftware-header-theme {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.2rem;
-    height: 2.2rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--muted);
-    color: var(--foreground);
-    transition:
-      border-color 0.2s ease,
-      color 0.2s ease,
-      background 0.2s ease;
-  }
-  .humansoftware-header-theme:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .humansoftware-header-icon {
-    width: 1rem;
-    height: 1rem;
-  }
-  .humansoftware-header-icon-sun {
-    display: block;
-  }
-  .humansoftware-header-icon-moon {
-    display: none;
-  }
-  html[data-theme="dark"] .humansoftware-header-icon-sun {
-    display: none;
-  }
-  html[data-theme="dark"] .humansoftware-header-icon-moon {
-    display: block;
   }
   .humansoftware-header-title {
     color: var(--foreground);
@@ -112,20 +75,18 @@
     display: inline-flex;
     min-height: 44px;
     align-items: center;
-    border-radius: 999px;
-    background: var(--accent);
-    color: var(--accent-foreground);
-    padding: 0.65rem 1.1rem;
+    border-bottom: 1px solid var(--accent);
+    color: var(--foreground);
+    padding: 0.65rem 0.15rem;
     font-size: 0.95rem;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
-    color: #13222a;
   }
   .humansoftware-header-buy:hover {
-    filter: brightness(0.95);
+    color: var(--accent);
   }
   .humansoftware-footer {
-    font-family: var(--font-dm-sans);
+    font-family: var(--font-body);
   }
   .humansoftware-footer-nav {
     display: flex;
@@ -144,13 +105,13 @@
     color: var(--accent);
   }
   .humansoftware-about {
-    font-family: var(--font-dm-sans);
+    font-family: var(--font-body);
     padding-bottom: 4rem;
   }
   .humansoftware-about > h1 {
     margin: 1rem 0 2.5rem;
     color: var(--foreground);
-    font-family: var(--font-fraunces);
+    font-family: var(--font-body);
     font-size: clamp(2.25rem, 4.5vw, 3.5rem) !important;
     font-weight: 400 !important;
     line-height: 1.05;
@@ -162,7 +123,7 @@
     margin-top: clamp(3rem, 7vw, 4.5rem);
     margin-bottom: 1.5rem;
     color: var(--foreground);
-    font-family: var(--font-fraunces);
+    font-family: var(--font-body);
     font-size: clamp(1.8rem, 3vw, 2.4rem);
     font-weight: 400;
     line-height: 1.15;
@@ -193,44 +154,22 @@
       0 4px 12px rgb(20 40 50 / 15%);
   }
   .humansoftware-home {
-    font-family: var(--font-dm-sans);
+    font-family: var(--font-body);
     font-size: 1.06rem;
     line-height: 1.7;
   }
   .humansoftware-home h1,
   .humansoftware-home h2,
   .humansoftware-home .serif {
-    font-family: var(--font-fraunces);
+    font-family: var(--font-body);
   }
   .humansoftware-hero {
     position: relative;
     overflow: hidden;
     background: var(--muted);
-    border-radius: 1.75rem;
+    border: 0;
+    border-radius: 0;
     padding: clamp(2rem, 6vw, 4.5rem);
-  }
-  [data-theme="dark"] .humansoftware-hero {
-    background: #30434a;
-  }
-  .humansoftware-hero::after {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      135deg,
-      transparent 45%,
-      color-mix(in srgb, var(--sea) 10%, transparent)
-    );
-    content: "";
-    pointer-events: none;
-  }
-  .humansoftware-contours {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    color: var(--sea);
-    opacity: 0.16;
-    pointer-events: none;
   }
   .humansoftware-hero-grid {
     position: relative;
@@ -249,7 +188,7 @@
     text-transform: uppercase;
   }
   .humansoftware-hero h1 {
-    max-width: 12ch;
+    max-width: 13ch;
     margin: 0 0 1.1rem;
     font-size: clamp(2.3rem, 5.6vw, 4rem);
     font-weight: 400;
@@ -268,17 +207,18 @@
     display: inline-flex;
     min-height: 44px;
     align-items: center;
-    border-radius: 999px;
-    background: var(--accent);
-    color: var(--accent-foreground);
-    padding: 0.85rem 1.6rem;
+    border: 1px solid var(--accent);
+    border-radius: 0.35rem;
+    background: transparent;
+    color: var(--foreground);
+    padding: 0.75rem 1.25rem;
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
-    color: #13222a;
   }
   .humansoftware-button:hover {
-    filter: brightness(0.95);
+    background: var(--accent);
+    color: var(--accent-foreground);
   }
   .humansoftware-hero-sample {
     display: inline-flex;
@@ -309,18 +249,13 @@
       0 24px 50px -18px rgb(20 40 50 / 45%),
       0 4px 12px rgb(20 40 50 / 15%);
   }
-  /* The new cover is dark navy, so on the dark theme it needs a light
-     margin to separate it from the page. It reads as a print on paper. */
   .humansoftware-about .book-overview-cover {
     border-radius: 0;
   }
-  html[data-theme="dark"] .humansoftware-cover,
-  html[data-theme="dark"] .humansoftware-buy-cover img,
-  html[data-theme="dark"] .book-overview-cover {
-    box-shadow:
-      0 0 0 6px #f1ece2,
-      0 0 0 7px rgb(0 0 0 / 25%),
-      0 26px 50px -18px rgb(0 0 0 / 85%);
+  .humansoftware-cover,
+  .humansoftware-buy-cover img,
+  .book-overview-cover {
+    box-shadow: 0 18px 36px -18px rgb(23 48 68 / 50%);
   }
   .humansoftware-story-section {
     padding: clamp(2rem, 5vw, 3.5rem) 0;
@@ -329,18 +264,15 @@
     width: 100%;
     margin: 0 auto;
     border: 1px solid var(--border);
-    border-radius: 1.75rem;
+    border-radius: 0.75rem;
     background: var(--muted);
     padding: clamp(1.75rem, 5vw, 3.5rem);
-  }
-  [data-theme="dark"] .humansoftware-story-card {
-    background: #30434a;
   }
   .humansoftware-story-card h2,
   .humansoftware-buy h2 {
     margin: 0 0 1.5rem;
     color: var(--foreground);
-    font-family: var(--font-fraunces);
+    font-family: var(--font-body);
     font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 400;
     line-height: 1.12;
@@ -359,10 +291,10 @@
     font-weight: 700;
   }
   .humansoftware-reader-reaction {
-    margin: 1.5rem 0 0;
-    border-radius: 1rem;
+    margin: 2rem 0 3.5rem;
+    border-radius: 0.75rem;
     background: var(--sea-soft);
-    padding: 1.25rem clamp(1.25rem, 4vw, 2rem);
+    padding: 2rem clamp(1.25rem, 4vw, 2.5rem);
     text-align: center;
   }
   .humansoftware-reader-reaction > a {
@@ -381,7 +313,7 @@
   .humansoftware-reader-reaction p {
     margin: 0;
     color: var(--foreground);
-    font-family: var(--font-fraunces);
+    font-family: var(--font-editorial);
     font-size: clamp(1.1rem, 2vw, 1.4rem);
     font-style: italic;
     line-height: 1.4;
@@ -399,19 +331,10 @@
     overflow: hidden;
     scroll-margin-top: 2rem;
     margin-bottom: 1.5rem;
-    border-radius: 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
     background: var(--muted);
     padding: clamp(2rem, 6vw, 4rem);
-  }
-  .humansoftware-buy > :not(.humansoftware-contours) {
-    position: relative;
-    z-index: 1;
-  }
-  .humansoftware-buy .humansoftware-contours {
-    z-index: 0;
-  }
-  [data-theme="dark"] .humansoftware-buy {
-    background: #30434a;
   }
   .humansoftware-buy-heading {
     max-width: 42rem;
@@ -476,7 +399,7 @@
   .humansoftware-format h3 {
     margin: 0 0 0.75rem;
     color: var(--foreground);
-    font-family: var(--font-fraunces);
+    font-family: var(--font-body);
     font-size: 1.5rem;
   }
   .humansoftware-format-label {
@@ -575,22 +498,6 @@
   }
   .humansoftware-earlier-edition p {
     margin: 0;
-  }
-  .humansoftware-reading-groups {
-    margin: 0 auto 1.5rem;
-    border-top: 1px solid var(--border);
-    padding: 1rem 0;
-    text-align: center;
-  }
-  .humansoftware-reading-groups p {
-    margin: 0;
-    color: var(--muted-foreground);
-    font-size: 1.05rem;
-  }
-  .humansoftware-reading-groups a {
-    color: var(--accent);
-    font-weight: 700;
-    text-underline-offset: 0.2em;
   }
   .humansoftware-split {
     display: grid;

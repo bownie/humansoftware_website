@@ -2,9 +2,6 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
-import IconMoon from "@/assets/icons/IconMoon.svg";
-import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
-
 const { site } = config;
 const { titleOverride }: { titleOverride?: string } = Astro.props;
 const headerTitle = titleOverride ?? site.shortTitle ?? site.title;
@@ -24,20 +21,6 @@ const t = useTranslations(locale);
 <header class="app-layout humansoftware-header">
   <div class="humansoftware-header-inner">
     <div class="humansoftware-header-left">
-      <button
-        id="theme-btn"
-        type="button"
-        class="humansoftware-header-theme"
-        aria-label="Toggle theme"
-        title="Toggle theme"
-      >
-        <IconSunHigh
-          class="humansoftware-header-icon humansoftware-header-icon-sun"
-        />
-        <IconMoon
-          class="humansoftware-header-icon humansoftware-header-icon-moon"
-        />
-      </button>
       <a
         href={getRelativeLocaleUrl(locale, "")}
         data-astro-reload

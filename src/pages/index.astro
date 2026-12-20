@@ -25,40 +25,23 @@ const samplePdfUrl = `${getAssetPath(
     class="app-layout humansoftware-home"
   >
     <section class="humansoftware-hero" aria-labelledby="hero-title">
-      <img
-        src={getAssetPath("contours.svg")}
-        alt=""
-        class="humansoftware-contours"
-      />
       <div class="humansoftware-hero-grid">
         <div>
-          <p class="humansoftware-eyebrow">WELCOME TO SANDPORT</p>
-          <h1 id="hero-title">Meet Beth and Chrissie</h1>
           <p class="humansoftware-subtitle">
-            <em>Beth Walters</em> keeps a failing logistics system running through
-            night shifts while trying to hold her family life together.
+            In the small Kentish port town of Sandport, <em>Beth Walters</em> is the
+            on-call engineer who keeps a failing logistics system running through
+            night shifts and force of will. All while trying to keep her family's
+            heads above water.
           </p>
           <p class="humansoftware-subtitle">
-            <em>Chrissie Hegarty</em> arrives from America to make the company more
-            efficient. Her AI overhaul will force both women to decide what progress
-            is worth.
+            <em>Chrissie Hegarty</em> is the new executive flying in from America
+            to overhaul the workforce and push an AI and datacentre agenda. It's not
+            long before both of them are forced to decide what progress means and
+            what is truly important.
           </p>
-          <a
-            class="humansoftware-button bg-accent text-accent-foreground inline-block rounded-full px-6 py-3 font-bold"
-            href="#buy">Get the book</a
-          >
-          <button
-            class="humansoftware-hero-sample"
-            type="button"
-            aria-haspopup="dialog"
-            aria-controls="sample-dialog"
-            data-open-sample
-          >
-            Read a sample
-          </button>
           <p class="humansoftware-hero-links">
             <a class="humansoftware-text-link" href={sampleUrl}>
-              Read the opening chapters online
+              Read the opening chapters
             </a>
           </p>
         </div>
@@ -113,39 +96,13 @@ const samplePdfUrl = `${getAssetPath(
       <a href={`${storyUrl}#reviews`}>Read more reviews</a>
     </aside>
 
-    <section class="humansoftware-story-section" aria-labelledby="story-title">
-      <article class="humansoftware-story-card">
-        <p class="humansoftware-eyebrow">
-          Software runs our world. It doesn’t rule our lives
-        </p>
-        <h2 id="story-title">
-          When a company’s AI overhaul threatens a town’s livelihoods, how far
-          will its people go to protect one another?
-        </h2>
-        <p>
-          In Sandport, software engineer Beth Walters keeps a failing logistics
-          system running through punishing night shifts.
-        </p>
-        <p>
-          Chrissie Hegarty arrives from America with a sweeping AI overhaul that
-          could make Beth and her colleagues redundant. Then a data leak and a
-          murder investigation reveal a plan to use AI to sabotage the company’s
-          own systems and frame its employees. Beth and Chrissie must decide
-          what they owe the company — and the people caught in its plans.
-        </p>
-        <a class="humansoftware-text-link" href={storyUrl}> Read the story </a>
-      </article>
-    </section>
-
-    <section id="buy" class="humansoftware-buy" aria-labelledby="buy-title">
-      <img
-        src={getAssetPath("contours.svg")}
-        alt=""
-        class="humansoftware-contours"
-      />
+    <section
+      id="buy"
+      class="humansoftware-buy"
+      aria-label="Paperback and ebook editions"
+    >
       <div class="humansoftware-buy-heading">
-        <p class="humansoftware-eyebrow">Paperback and ebook</p>
-        <h2 id="buy-title">Choose your edition</h2>
+        <p class="humansoftware-eyebrow">Available in Paperback and ebook</p>
       </div>
       <div class="humansoftware-buy-showcase">
         <figure class="humansoftware-buy-cover">
@@ -277,22 +234,14 @@ const samplePdfUrl = `${getAssetPath(
       </div>
     </details>
 
-    <aside class="humansoftware-reading-groups">
-      <p>
-        <a href={`${storyUrl}#reading-groups`}>
-          For reading groups and teams
-        </a>
-      </p>
-    </aside>
-
     <section
       id="join"
       class="humansoftware-signup mb-16 sm:mb-20"
       aria-label="Newsletter signup"
     >
       <NewsletterSignup
-        title="Get news of the next book"
-        description="Join my newsletter for writing updates and news about my books."
+        title="Occasional book news"
+        description="Notes on writing and the next book, sent only when there is something to share."
       />
     </section>
   </main>
@@ -365,7 +314,7 @@ const samplePdfUrl = `${getAssetPath(
 
   .humansoftware-sample-dialog-header h2 {
     margin: 0;
-    font-family: var(--font-fraunces);
+    font-family: var(--font-body);
     font-size: 1.5rem;
     font-weight: 400;
   }

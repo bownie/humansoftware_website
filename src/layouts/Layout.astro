@@ -55,11 +55,6 @@ const isDefaultOgImage =
       cssVariable="--font-fraunces"
       preload={[{ subset: "latin", weight: 400, style: "normal" }]}
     />
-    <Font
-      cssVariable="--font-google-sans-code"
-      preload={[{ subset: "latin", weight: 400, style: "normal" }]}
-    />
-
     <!-- Primary meta -->
     <title>{title}</title>
     <meta name="title" content={title} />
@@ -104,9 +99,6 @@ const isDefaultOgImage =
       description={description}
       canonicalURL={canonicalURL}
     />
-
-    <!-- Filled at runtime by theme.ts to match the current background colour -->
-    <meta name="theme-color" content="" />
 
     <!-- Extra head content injected by child layouts (e.g. JSON-LD, article meta) -->
     <slot name="head" />
@@ -168,23 +160,6 @@ const isDefaultOgImage =
       }
     </script>
 
-    <!--
-      Inline FOUC-prevention script: sets data-theme on <html> before
-      the browser paints. Runs synchronously, no defer/async.
-    -->
-    <script is:inline>
-      (function () {
-        const stored = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)"
-        ).matches;
-        const theme = stored ?? (prefersDark ? "dark" : "light");
-        document.firstElementChild?.setAttribute("data-theme", theme);
-        // Expose value so theme.ts can skip re-detection.
-        window.__theme = { value: theme };
-      })();
-    </script>
-
     <ClientRouter />
   </head>
   <body
@@ -192,8 +167,5 @@ const isDefaultOgImage =
   >
     <slot />
     <ConsentBanner />
-    <script>
-      import "@/scripts/theme";
-    </script>
   </body>
 </html>

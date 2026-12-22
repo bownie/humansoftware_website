@@ -10,3 +10,5 @@ I’m Richard W. Bown, a writer and software engineer. For three decades, I’ve
 I write about ambition, pressure and compromise — and the people behind the technology.
 
 My next novel, <a href="https://onemoreislandbook.com">One More Island</a>, is about family, regret and getting another chance. It is due in 2027.
+
+More about my books and writing is on <a href="https://richardwbownauthor.com/">richardwbownauthor.com</a>. For the story, news and an excerpt from <em>Human Software</em>, go to <a href="https://richardwbownauthor.com/books/human-software/">the Human Software page</a>.

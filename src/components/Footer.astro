@@ -48,6 +48,10 @@ const currentYear = new Date().getFullYear();
     <a href={getRelativeLocaleUrl(locale, "competition-terms-and-conditions")}>
       Competition Terms
     </a>
+    <a href="https://richardwbownauthor.com/">About the author</a>
+    <a href="https://richardwbownauthor.com/books/human-software/">
+      Human Software: story, news and excerpt
+    </a>
     <a href={getRelativeLocaleUrl(locale, "privacy")}>Privacy</a>
     <button
       type="button"
@@ -61,6 +65,10 @@ const currentYear = new Date().getFullYear();
 </footer>
 
 <style>
+  .humansoftware-footer-nav a {
+    text-align: center;
+  }
+
   .humansoftware-footer-consent {
     color: var(--muted-foreground);
     font-size: 1rem;
